@@ -8,31 +8,32 @@
   <body>
     <div id="editor"></div>
     <script type="module">
-            import { EditorView, basicSetup } from "codemirror";
-            import { 8th } from "./src/index.ts";
+      import { EditorView, basicSetup } from "codemirror";
+      import { eighth } from "./src/index.ts";
 
-            const doc = `
-      # Booleans
+      const doc = `\\ Displays "Hello, World!" on the console followed by a new-line.
+: hello-world \\ --
+  "Hello, World!" . cr
+;
 
-      true
-      false
+: leap-year? \\ n -- T
+  dup 4 n:mod 0 n:= !if drop false ;then
+  dup 100 n:mod 0 n:= !if drop true ;then
+  400 n:mod 0 n:=
+;
 
-      # Integers
+: acronym \\ s -- s
+  /[^[:alpha:][:space:]-]+/ "" s:replace!
+  /[[:space:]-]+/ s:/ ( 0 1 s:slice ) a:map
+  "" a:join s:uc
+;
+`;
 
-      5
-      1000
-
-      # Floating-point numbers
-
-      3.2
-      1.134123
-      `
-
-            new EditorView({
-              doc: doc,
-              extensions: [basicSetup, 8th()],
-              parent: document.querySelector("#editor"),
-            });
+      new EditorView({
+        doc,
+        extensions: [basicSetup, eighth()],
+        parent: document.querySelector("#editor"),
+      });
     </script>
   </body>
 </html>

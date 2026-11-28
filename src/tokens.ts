@@ -154,8 +154,10 @@ function regexEnd(input: InputStream, inJson: boolean) {
   }
 }
 
+// 8th reads `$ff` as hex, and `1k`, `1g` and `1t` as a thousand, a billion
+// and a trillion.
 const numberPattern =
-  /^[-+]?(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|(?:\d[\d_]*(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)$/;
+  /^[-+]?(?:\$[0-9a-fA-F_]+|0[xX][0-9a-fA-F_]+|0[bB][01_]+|(?:\d[\d_]*(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?[kmgt]?)$/;
 
 // A word with a namespace, such as `a:map`, `s:/` or `n:>roman`.
 const qualifiedPattern = /^[A-Za-z_][A-Za-z0-9_]*:(?=.)/;
@@ -281,11 +283,17 @@ export const tokens = new ExternalTokenizer(
     // A key without quotes, as in `{ Mercury: 0.24 }`.
     if (inMap && length > 1 && raw.endsWith(":")) return input.acceptToken(Word, length - 1);
 
+    // `;:` ends one definition and starts the next, so it is read as `;` and
+    // then `:`.
+    if (raw == ";:") return input.acceptToken(defEnd, 1);
+
     if (raw == "\\" || raw == "--") return readComment(input, stack, length, raw == "\\" && hasDashes(input, length));
     if (raw == "SED:") return readComment(input, stack, length, true);
     if (raw == "(*") return input.acceptToken(BlockComment, blockCommentEnd(input));
 
-    const keyword = Object.prototype.hasOwnProperty.call(keywords, raw) ? keywords[raw] : -1;
+    // `G:if` and `G:(` are the same words as `if` and `(`.
+    const bare = raw.startsWith("G:") ? raw.slice(2) : raw;
+    const keyword = Object.prototype.hasOwnProperty.call(keywords, bare) ? keywords[bare] : -1;
     if (keyword >= 0) return input.acceptToken(keyword, length);
 
     if (ch == Ch.Slash && length > 1) {

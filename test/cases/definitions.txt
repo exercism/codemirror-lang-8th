@@ -73,3 +73,19 @@ with: n
 ==>
 
 Program(Needs(needs,ModulePath),NamespaceDeclaration("ns:",NamespaceName),WithDeclaration("with:",NamespaceName),Definition(":",DefName,StackEffect,Word,Word,Word,Word,Word,";"),";with")
+
+# One definition straight after another
+
+: a 1 ;: b 2 ;
+
+==>
+
+Program(Definition(":",DefName,Number,";"),Definition(":",DefName,Number,";"))
+
+# The G: forms of the structure words
+
+G:( dup G:if drop G:then G:) a:each
+
+==>
+
+Program(Quotation("(",Word,Conditional(if,Word,then),")"),QualifiedWord(Namespace,Word))
