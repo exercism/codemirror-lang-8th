@@ -1,30 +1,142 @@
-@top Program { expression* }
+// A grammar for 8th, a Forth-like language.
+//
+// 8th reads its source as words separated by whitespace, so `src/tokens.ts`
+// reads every token. It splits the text at whitespace. Inside an array or a
+// map it also splits at `,`, `:` and the closing bracket, the way 8th's JSON
+// reader does.
 
-@skip { LineComment | whitespace }
+@top Program { topLevel* }
+
+topLevel {
+  Definition |
+  NamespaceDeclaration |
+  statement
+}
+
+statement {
+  WithDeclaration |
+  endWith |
+  Conditional |
+  Loop |
+  VariableDefinition |
+  Needs |
+  Keyword |
+  expression
+}
 
 expression {
-  literal
+  Word |
+  QualifiedWord |
+  TickedWord |
+  Number |
+  Character |
+  String |
+  Regex |
+  Boolean |
+  Null |
+  Quotation |
+  Array |
+  Map
 }
 
-literal {
-  BooleanLiteral |
-  IntegerLiteral |  
-  FloatingPointLiteral
+// : name \ a b -- c
+//   ...
+// ;
+Definition {
+  defStart DefName StackEffect? statement* defEnd
 }
+
+DefName { name }
+
+// `var counter`, `0 var, counter`, `[1, 2] constant pair`, `defer: later`
+VariableDefinition { varKeyword VariableName }
+
+VariableName { name }
+
+// `ns: test` puts the words defined after it in the `test` namespace.
+NamespaceDeclaration { nsKeyword NamespaceName }
+
+NamespaceName { name }
+
+// `with: n` looks words up in the `n` namespace first, until `;with` or the
+// end of the file.
+WithDeclaration { withKeyword NamespaceName }
+
+// needs exercism/test
+Needs { needsKeyword ModulePath }
+
+ModulePath { name }
+
+// a:map is the word `map` in the `a` namespace.
+QualifiedWord { Namespace Word }
+
+// ' s:cmp pushes the word itself.
+TickedWord { tick WordName }
+
+WordName { name }
+
+// if ... then, if ... else ... then, and if ... ;then (which also leaves the
+// word when the condition holds).
+Conditional {
+  ifKeyword statement* (elseKeyword statement*)? (thenKeyword | exitThen)
+}
+
+// repeat ... again, repeat ... while, repeat ... until
+Loop {
+  repeatKeyword statement* loopEnd
+}
+
+// ( ... ) is an anonymous word.
+Quotation { quoteOpen statement* quoteClose }
+
+Array { arrayOpen (statement | comma)* arrayClose }
+
+Map { mapOpen (statement | comma | mapColon)* mapClose }
+
+@context brackets from "./tokens"
+
+@external tokens tokens from "./tokens" {
+  Word,
+  Namespace,
+  name,
+  Number,
+  Character,
+  String,
+  Regex,
+  Boolean,
+  Null,
+  LineComment,
+  BlockComment,
+  StackEffect,
+  defStart[@name=":"],
+  defEnd[@name=";"],
+  quoteOpen[@name="("],
+  quoteClose[@name=")"],
+  arrayOpen[@name="["],
+  arrayClose[@name="]"],
+  mapOpen[@name="{"],
+  mapClose[@name="}"],
+  comma[@name=","],
+  mapColon[@name=MapColon],
+  tick[@name="'"],
+  ifKeyword[@name=if],
+  elseKeyword[@name=else],
+  thenKeyword[@name=then],
+  exitThen[@name=";then"],
+  repeatKeyword[@name=repeat],
+  loopEnd[@name=LoopEnd],
+  varKeyword[@name=DefinitionKeyword],
+  nsKeyword[@name="ns:"],
+  withKeyword[@name="with:"],
+  endWith[@name=";with"],
+  needsKeyword[@name=needs],
+  Keyword
+}
+
+@skip { space | LineComment | BlockComment }
 
 @tokens {
-  whitespace { @whitespace+ }  
-  digit { @digit }
-
-  IntegerLiteral { digit+ }
-
-  FloatingPointLiteral { digit+ "." digit+ }
-
-  BooleanLiteral { "true" | "false" }
-
-  @precedence { FloatingPointLiteral, IntegerLiteral }
-
-  LineComment { "//" ![\n]* }
+  space { @whitespace+ }
 }
 
 @detectDelim

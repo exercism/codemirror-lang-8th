@@ -3,7 +3,8 @@
   "version": "0.0.1",
   "description": "8th language support for CodeMirror",
   "scripts": {
-    "prepare": "bun run rollup -c",
+    "prepare": "bun --bun rollup -c",
+    "test": "bun run prepare && bun test",
     "dev": "vite"
   },
   "type": "module",
@@ -19,7 +20,10 @@
     "access": "public"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.16.0",
     "@codemirror/language": "^6.10.1",
+    "@codemirror/state": "^6.4.1",
+    "@lezer/common": "^1.2.1",
     "@lezer/highlight": "^1.2.0",
     "@lezer/lr": "^1.4.0"
   },
@@ -34,5 +38,11 @@
     "unplugin-lezer": "^1.0.1",
     "vite": "^5.4.11"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "codemirror",
+    "lezer",
+    "8th",
+    "forth"
+  ]
 }
