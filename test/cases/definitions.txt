@@ -1,0 +1,75 @@
+# Definition with a stack effect
+
+: square \ n -- n
+  dup n:*
+;
+
+==>
+
+Program(Definition(":",DefName,StackEffect,Word,QualifiedWord(Namespace,Word),";"))
+
+# Definition on one line
+
+: rmod4? r@ 4 mod 0 = ;
+
+==>
+
+Program(Definition(":",DefName,Word,Number,Word,Number,Word,";"))
+
+# Definition with SED:
+
+: add-c SED: a b -- a b c
+  2dup n:+
+;
+
+==>
+
+Program(Definition(":",DefName,StackEffect,Word,QualifiedWord(Namespace,Word),";"))
+
+# Comment after the name that is not a stack effect
+
+: hello
+  \ prints a greeting
+  "Hello" . cr
+;
+
+==>
+
+Program(Definition(":",DefName,LineComment,String,Word,Word,";"))
+
+# Names with symbols
+
+: n:>roman \ n -- s
+  >r ""
+;
+: /2up SED: n -- n
+  2 n:/
+;
+
+==>
+
+Program(Definition(":",DefName,StackEffect,Word,String,";"),Definition(":",DefName,StackEffect,Number,QualifiedWord(Namespace,Word),";"))
+
+# Variables and constants
+
+var count
+-1 var, test-count
+[0, 1] constant start-dir
+defer: later
+
+==>
+
+Program(VariableDefinition(DefinitionKeyword,VariableName),Number,VariableDefinition(DefinitionKeyword,VariableName),Array("[",Number,",",Number,"]"),VariableDefinition(DefinitionKeyword,VariableName),VariableDefinition(DefinitionKeyword,VariableName))
+
+# Namespaces
+
+needs exercism/test
+ns: cb
+with: n
+  : distance \ x y -- n
+    sqr swap sqr + sqrt ;
+;with
+
+==>
+
+Program(Needs(needs,ModulePath),NamespaceDeclaration("ns:",NamespaceName),WithDeclaration("with:",NamespaceName),Definition(":",DefName,StackEffect,Word,Word,Word,Word,Word,";"),";with")

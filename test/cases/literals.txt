@@ -1,0 +1,99 @@
+# Numbers
+
+0 -1 +1 3.14 .5 1e10 1_000 0xff
+
+==>
+
+Program(Number,Number,Number,Number,Number,Number,Number,Number)
+
+# Words that start with digits
+
+2dup 3drop 2nip
+
+==>
+
+Program(Word,Word,Word)
+
+# Strings
+
+"hello" "say \"hi\"" ""
+
+==>
+
+Program(String,String,String)
+
+# Characters
+
+'a '0 '} '(
+
+==>
+
+Program(Character,Character,Character,Character)
+
+# Regexes
+
+/\s+/ "" s:replace!
+/[^[:alpha:] ]+/ r:match
+/[^[\](){}]/ s:/
+
+==>
+
+Program(Regex,String,QualifiedWord(Namespace,Word),Regex,QualifiedWord(Namespace,Word),Regex,QualifiedWord(Namespace,Word))
+
+# Division and words that start with a slash
+
+10 2 / 7 /mod
+
+==>
+
+Program(Number,Number,Word,Number,Word)
+
+# Booleans and null
+
+true false null
+
+==>
+
+Program(Boolean,Boolean,Null)
+
+# Arrays
+
+[] [1, 2, 3] [[1], [2, "two"]]
+[ "black", "brown",
+  "red" ]
+
+==>
+
+Program(Array("[","]"),Array("[",Number,",",Number,",",Number,"]"),Array("[",Array("[",Number,"]"),",",Array("[",Number,",",String,"]"),"]"),Array("[",String,",",String,",",String,"]"))
+
+# Maps
+
+{"a": 1, "b": [true, null]}
+{ Mercury: 0.24, Venus: 0.61 }
+
+==>
+
+Program(Map("{",String,MapColon,Number,",",String,MapColon,Array("[",Boolean,",",Null,"]"),"}"),Map("{",Word,MapColon,Number,",",Word,MapColon,Number,"}"))
+
+# Words in a map
+
+{
+  "Monday": ' d:Mon,
+  read: ' read
+}
+
+==>
+
+Program(Map("{",String,MapColon,TickedWord("'",WordName),",",Word,MapColon,TickedWord("'",WordName),"}"))
+
+# Comments
+
+\ a line comment
+-- another line comment
+(* a block
+   comment *)
+1
+
+==>
+
+Program(LineComment,LineComment,BlockComment,Number)

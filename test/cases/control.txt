@@ -1,0 +1,83 @@
+# If then
+
+: f \ n -- n
+  dup 0 n:< if n:neg then
+;
+
+==>
+
+Program(Definition(":",DefName,StackEffect,Word,Number,QualifiedWord(Namespace,Word),Conditional(if,QualifiedWord(Namespace,Word),then),";"))
+
+# If else then
+
+dup 1 n:= if drop else 2 n:* then
+
+==>
+
+Program(Word,Number,QualifiedWord(Namespace,Word),Conditional(if,Word,else,Number,QualifiedWord(Namespace,Word),then))
+
+# If ;then
+
+: score \ n -- n
+  dup 10 > if drop 0 ;then
+  drop 10
+;
+
+==>
+
+Program(Definition(":",DefName,StackEffect,Word,Number,Word,Conditional(if,Word,Number,";then"),Word,Number,";"))
+
+# Not if
+
+null? !if drop ;then
+
+==>
+
+Program(Word,Conditional(if,Word,";then"))
+
+# Repeat while
+
+repeat
+  n:1- dup
+while!
+
+==>
+
+Program(Loop(repeat,QualifiedWord(Namespace,Word),Word,LoopEnd))
+
+# Repeat again with break
+
+repeat
+  dup 10 n:> if break then
+  n:1+
+again
+
+==>
+
+Program(Loop(repeat,Word,Number,QualifiedWord(Namespace,Word),Conditional(if,Keyword,then),QualifiedWord(Namespace,Word),LoopEnd))
+
+# Quotation and loop
+
+( . cr ) 1 10 loop
+( dup r@ w:exec not if a:push else drop then ) a:each!
+
+==>
+
+Program(Quotation("(",Word,Word,")"),Number,Number,Word,Quotation("(",Word,Word,QualifiedWord(Namespace,Word),Word,Conditional(if,QualifiedWord(Namespace,Word),else,Word,then),")"),QualifiedWord(Namespace,Word))
+
+# Tick
+
+' n:cmp a:sort
+' s:= a:uniq
+
+==>
+
+Program(TickedWord("'",WordName),QualifiedWord(Namespace,Word),TickedWord("'",WordName),QualifiedWord(Namespace,Word))
+
+# Exit
+
+dup !if ;; then
+
+==>
+
+Program(Word,Conditional(if,Keyword,then))
