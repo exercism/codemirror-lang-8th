@@ -21,7 +21,7 @@ Inside an array or a map it also splits at `,`, `:` and the closing bracket, the
 
 The tree has nodes for:
 
-- word definitions (`: name \ a -- b ... ;`), with the name in `DefName` and the stack effect in `StackEffect`. `SED:` stack effects count too.
+- word definitions (`: name \ a -- b ... ;`), with the name in `DefName` and the stack effect in `StackEffect`. The grammar also reads `SED:` stack effects.
 - `var`, `var,`, `constant` and `defer:`, with the name in `VariableName`.
 - `if ... else ... then`, `!if` and `;then` in `Conditional`, and `repeat ... again`, `while`, `while!`, `until` and `until!` in `Loop`.
 - quotations (`( ... )`), arrays (`[ ... ]`) and maps (`{ ... }`), including bare keys such as `{ Mercury: 0.24 }`.
@@ -36,7 +36,7 @@ The `G:` forms of the structure words, such as `G:if` and `G:(`, work like the p
 ## Completion
 
 - After a namespace such as `a:`, `s:`, `n:` or `m:`, completion offers the words in that namespace, with their stack effects.
-  Words that need a library say which one, for example `needs types/set`.
+  Each word that needs a library lists it in the completion, for example `needs types/set`.
 - Elsewhere it offers the words outside any namespace, the namespaces themselves, and snippets for a word definition, `if ... then`, `if ... else ... then`, `!if`, `;then`, `repeat` loops, `loop`, `times`, `var`, `constant`, `needs` and `with:`.
   It also has snippets for `a:each`, `a:map`, `a:filter`, `a:reduce`, `m:each`, `m:map` and `s:each`.
 - It offers the words, variables and constants defined earlier in the file.
