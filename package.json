@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-8th",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "8th language support for CodeMirror",
   "repository": {
     "type": "git",
