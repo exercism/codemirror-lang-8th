@@ -72,8 +72,10 @@ To keep the package working on the Exercism website, don't change the versions o
 
 ## Publishing
 
-To publish a new version, change `version` in `package.json` and push a tag such as `v1.0.0` that matches it.
-The Publish workflow then builds and tests the package and publishes it to npm.
+To publish a new version, set `version` in `package.json` and commit it.
+Then push a tag made of `v` followed by that version, for example `v1.0.0`.
+The tag starts the Publish workflow, which builds and tests the package and publishes it to npm.
+If the tag differs from `version`, the workflow stops before it publishes.
 
 ## Resources
 
