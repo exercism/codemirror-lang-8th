@@ -13,6 +13,12 @@ new EditorView({ extensions: [basicSetup, eighth()] });
 
 The code uses the name `eighth`, because a JavaScript name can't start with a digit.
 
+## Install
+
+- npm: `npm install @exercism/codemirror-lang-8th`
+- Yarn: `yarn add @exercism/codemirror-lang-8th`
+- Bun: `bun add @exercism/codemirror-lang-8th`
+
 ## What it reads
 
 8th splits its source at whitespace, and so does this grammar.
@@ -63,6 +69,11 @@ The tests are in `test/`:
 - `test/editor.test.ts` checks highlighting, indentation and folding.
 
 To keep the package working on the Exercism website, don't change the versions of `@codemirror/language`, `@lezer/highlight` and `@lezer/lr`.
+
+## Publishing
+
+To publish a new version, change `version` in `package.json` and push a tag such as `v1.0.0` that matches it.
+The Publish workflow then builds and tests the package and publishes it to npm.
 
 ## Resources
 
